@@ -1,0 +1,15 @@
+{"rules":{
+"nicks":{"$n":{".read":true,".write":"auth!=null&&(!data.exists()&&newData.val()===auth.uid||data.val()===auth.uid)",".validate":"newData.isString()"}},
+"rooms":{".read":"auth!=null","$r":{
+ ".write":"auth!=null&&(!data.exists()&&newData.child('host').val()===auth.uid||data.child('host').val()===auth.uid&&!newData.exists())",
+ "pl":{"$u":{".write":"auth.uid===$u&&(!newData.exists()||data.exists()||root.child('rooms/'+$r+'/pl').numChildren()<2)"}}}},
+"g":{"$r":{".read":"auth!=null",
+ ".write":"auth!=null&&root.child('rooms/'+$r+'/host').val()===auth.uid&&(!data.exists()||!newData.exists())",
+ "cfg":{".write":"root.child('rooms/'+$r+'/host').val()===auth.uid"},"offer":{"$u":{".write":"root.child('rooms/'+$r+'/host').val()===auth.uid"}},"pick":{"$u":{".write":"auth.uid===$u||root.child('rooms/'+$r+'/host').val()===auth.uid",".validate":"newData.isNumber()"}},"state":{".write":"root.child('rooms/'+$r+'/host').val()===auth.uid"},
+ "players":{"$u":{".write":"auth.uid===$u&&root.child('rooms/'+$r+'/pl/'+$u).exists()||auth.uid===$u&&!newData.exists()||root.child('rooms/'+$r+'/host').val()===auth.uid&&!newData.exists()"}},
+ "pos":{"$u":{".write":"auth.uid===$u&&root.child('g/'+$r+'/players/'+$u).exists()||auth.uid===$u&&!newData.exists()"}},
+ "spec":{"$u":{".write":"auth.uid===$u"}},
+ "hp":{"$u":{".validate":"newData.isNumber()",".write":"root.child('rooms/'+$r+'/host').val()===auth.uid||root.child('g/'+$r+'/players/'+auth.uid).exists()&&(auth.uid!==$u&&newData.val()<data.val()&&data.val()-newData.val()<=40||auth.uid===$u&&newData.val()>data.val()&&newData.val()-data.val()<=15&&newData.val()<=150)"}},
+ "skills":{"$u":{"$s":{".validate":"$s.matches(/^([0-9]|[12][0-9])$/)&&newData.isNumber()",".write":"root.child('rooms/'+$r+'/host').val()===auth.uid&&(!data.exists()||!newData.exists())"}}},
+ "shots":{".write":"root.child('rooms/'+$r+'/host').val()===auth.uid&&!newData.exists()","$k":{".write":"root.child('g/'+$r+'/players/'+auth.uid).exists()&&!data.exists()"}}
+}}}}
